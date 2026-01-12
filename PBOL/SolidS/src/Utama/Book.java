@@ -1,0 +1,33 @@
+package Utama;
+
+public class Book {
+	private String name;
+	private String author;
+	private String text;
+	
+	Book(String name, String author, String text){
+		this.name = name;
+		this.author =  author;
+		this.text = text;
+	}
+	
+	public String getName() {
+		return this.name;
+	}
+	
+	public String getAuthor() {
+		return this.author;
+	}
+	
+	public String getText() {
+		return this.text;
+	}
+	
+	public String replaceWordInText(String word, String replacementWord) {
+		return text.replaceAll(word, replacementWord);
+	}
+	
+	public boolean isWordInText(String word) {
+		return text.contains(word);
+	}
+}

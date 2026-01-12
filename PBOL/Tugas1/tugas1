@@ -1,0 +1,96 @@
+java
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
+
+class File {
+    private String name;
+    private String content;
+    private Date createdDate;
+    private Date modifiedDate;
+
+    public File(String name, String content) {
+        this.name = name;
+        this.content = content;
+        this.createdDate = new Date();
+        this.modifiedDate = new Date();
+    }
+
+    // Getter and setter methods...
+
+    public void updateContent(String newContent) {
+        this.content = newContent;
+        this.modifiedDate = new Date();
+    }
+}
+
+class Folder {
+    private String name;
+    private Map<String, File> files;
+    private Date createdDate;
+    private Date modifiedDate;
+
+    public Folder(String name) {
+        this.name = name;
+        this.files = new HashMap<>();
+        this.createdDate = new Date();
+        this.modifiedDate = new Date();
+    }
+
+    // Getter and setter methods...
+
+    public void addFile(File file) {
+        files.put(file.getName(), file);
+        this.modifiedDate = new Date();
+    }
+
+    public void deleteFile(String fileName) {
+        files.remove(fileName);
+        this.modifiedDate = new Date();
+    }
+}
+
+class User {
+    private String username;
+    private Map<String, Folder> accessibleFolders;
+
+    public User(String username) {
+        this.username = username;
+        this.accessibleFolders = new HashMap<>();
+    }
+
+    // Getter and setter methods...
+
+    public void grantAccess(Folder folder) {
+        accessibleFolders.put(folder.getName(), folder);
+    }
+
+    public void revokeAccess(Folder folder) {
+        accessibleFolders.remove(folder.getName());
+    }
+}
+
+class FileManager {
+    private Map<String, Folder> allFolders;
+
+    public FileManager() {
+        this.allFolders = new HashMap<>();
+    }
+
+    public void createFolder(String folderName) {
+        Folder newFolder = new Folder(folderName);
+        allFolders.put(folderName, newFolder);
+    }
+
+    public void deleteFolder(String folderName) {
+        allFolders.remove(folderName);
+    }
+
+    public void grantAccess(User user, Folder folder) {
+        user.grantAccess(folder);
+    }
+
+    public void revokeAccess(User user, Folder folder) {
+        user.revokeAccess(folder);
+    }
+}
